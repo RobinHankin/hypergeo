@@ -40,9 +40,10 @@ hypergeo(A, B, C, z, tol = 0, maxiter=2000)
 
   Sometimes \code{hypergeo_general()} and all the transformations on
   page 559 fail to converge, in which case \code{hypergeo()} uses the
-  continued fraction expansion \code{hypergeo_contfrac()}.
+  continued fraction expansion \code{hypergeo_contfrac()} if
+  \eqn{\left|z\right|\leq 1}{abs(z) <= 1}.
   
-  If this fails, the function uses integration via \code{f15.3.1()}.
+  Otherwise, or if this fails, the function uses integration via \code{f15.3.1()}.
   
 }
 \references{Abramowitz and Stegun 1955.

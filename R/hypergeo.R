@@ -318,7 +318,10 @@ function (U, L, z, tol = 0, maxiter=2000, check_mod=TRUE, polynomial=FALSE, debu
   if(any( close_to_crit)){out[ close_to_crit] <- hypergeo_gosper      (A,B,C,z[ close_to_crit], tol=tol, maxiter=maxiter)}
   if(any(!close_to_crit)){out[!close_to_crit] <- hypergeo_powerseries (A,B,C,z[!close_to_crit], tol=tol, maxiter=maxiter)}
 
-  do_with_cf <- !is.na(z) & is.na(out)   # ie failures to converge; do_with_cf == "do with Continued Fraction"
+  ## ie failures to converge; do_with_cf == "do with Continued Fraction".
+  ## The continued fraction has the same radius of convergence as the
+  ## series, and for abs(z)>1 it can return large finite values that are wrong.
+  do_with_cf <- !is.na(z) & is.na(out) & (abs(z) <= 1)
   if(any(do_with_cf)){
     out[do_with_cf] <- hypergeo_contfrac(A=A, B=B, C=C, z=z[do_with_cf], maxiter=maxiter)
   }
